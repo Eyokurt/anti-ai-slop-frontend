@@ -156,6 +156,31 @@ Add the rules from [`SKILL.md`](SKILL.md) to `.cursorrules` or `.windsurfrules`.
 
 ---
 
+## Companion Skill: `design-audit`
+
+`anti-ai-slop-frontend` guides the build; [`design-audit/`](design-audit/SKILL.md) checks the result. It:
+
+1. Reads the project's design contract (`DESIGN.md`, theme tokens, design lint rules) and drafts one from the existing code when there is none.
+2. Runs the project's own checks plus [`slop_scan.py`](design-audit/scripts/slop_scan.py), a dependency-free scanner for AI-default tells, drift from tokens and ship-readiness gaps.
+3. Renders the screens at 375 / 768 / 1280 px and checks overflow, focus, states and reduced motion.
+4. Reports verified findings with P0–P3 severity, file and line or screenshot evidence, and the lint and CI setup that would catch them next time.
+
+The scanner runs on its own too:
+
+```bash
+python3 design-audit/scripts/slop_scan.py src --fail-on warn
+```
+
+Silence a line with a `slop-ignore` comment. Record deliberate choices in `.slopscan.json` under `intent` so they show up as accepted rather than as findings.
+
+Install it next to the main skill:
+
+```bash
+cp -r design-audit .claude/skills/design-audit
+```
+
+---
+
 ## Pre-Flight Verification Checklist
 
 Before presenting frontend code or declaring a UI task complete:
