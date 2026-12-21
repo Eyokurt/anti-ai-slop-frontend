@@ -13,6 +13,11 @@
 
 LLMs and AI coding assistants naturally gravitate toward predictable, generic frontend archetypes:
 - **Neon purple/violet glowing drop shadows** on pitch-black surfaces
+- **Indigo primaries and gradient text** straight from the framework's starter theme
+- **The "tasteful" default**: cream backgrounds, a trendy serif and a sage or terracotta accent
+- **The landing page skeleton**: pill badge, centered hero, three icon cards, "Most popular" pricing tier, FAQ, CTA band
+- **Fabricated social proof**: *"Trusted by 10,000+ teams"*, invented testimonials and logo clouds
+- **Starter-template leftovers**: `"Vite + React"` tab titles, default favicons, `href="#"` links, toggles that do nothing
 - **Emoji spam** embedded directly into buttons, badges, and headers (`<button>🚀 Get Started</button>`, `<span>✨ New</span>`)
 - **Hallucinated placeholder file paths** (`<img src="/placeholder.svg" />`, `src="/avatar.jpg"`)
 - **Unsemantic div soup** with inaccessible `<div onClick={...}>` handlers
@@ -28,14 +33,16 @@ This skill establishes balanced design and engineering standards to produce huma
 ## Core Principles & Directives
 
 ### 1. Aesthetic Intent First (Avoid Default Archetypes)
-Before writing markup or CSS, determine an intentional aesthetic direction tailored to the product and target audience:
+Before writing markup or CSS, settle an aesthetic direction from the product's brand, audience and references; if there is no brand and no reference, ask for one. These are examples of a described direction, not a menu:
 - **Clean Grotesque / High-Density Utility**: Tight data tables, crisp monochromatic borders, neutral surfaces, functional monospace accents (e.g., developer tools, financial consoles).
-- **Warm Humanist Editorial**: High-contrast serif headlines, warm stone/linen backgrounds, generous whitespace, relaxed leading (e.g., publications, bespoke services).
+- **Warm Humanist Editorial**: High-contrast headlines, generous whitespace, relaxed leading (e.g., publications, bespoke services). Beware the cream + serif (Instrument Serif, Fraunces, Playfair) + sage/terracotta cluster: it is now a recognized AI default.
 - **Industrial Precision**: Deep neutral surfaces, technical line dividers, stark typography, restrained functional accents (e.g., hardware, manufacturing, logistics).
-- **Vibrant Neo-Clean**: Soft pastel accents on pure white/neutral canvases, rounded geometry, punchy high-contrast typography (e.g., consumer fintech, modern SaaS).
+- **Vibrant Neo-Clean**: Soft pastel accents on pure white/neutral canvases, rounded geometry on a deliberate radius scale, punchy high-contrast typography (e.g., consumer fintech, modern SaaS).
+- **Do Not Swap One Default for Another**: Before any UI code, record typeface, primary color, radius scale and spacing scale in one line each with a reason, and set them in the theme first.
 
 ### 2. Iconography & Emoji Boundaries
 - **UI Chrome Zero-Emoji Rule**: Never place emojis (🚀, ✨, 🔥, ⚡, 🎉, 💡, ❌, ✅, 👉) inside buttons, status badges, section headings, table headers, toasts, or navigation links.
+- **Unicode Glyphs Too**: `→`, `✓`, `✗`, `★` used as UI icons are replaced by SVG icons.
 - **UGC Exemption**: Emojis are permitted inside actual user-submitted content (chat messages, reviews, comments).
 - **Monochromatic Vector SVGs**: Use dedicated icon libraries (Lucide React, Heroicons, Phosphor, Radix, Tabler).
 - **Color Inheritance**: Icons must inherit color via `currentColor` to harmonize with theme shifts.
@@ -47,15 +54,19 @@ Before writing markup or CSS, determine an intentional aesthetic direction tailo
 - **Avatar Initials Fallback**: Always implement initials fallbacks (e.g., `<div className="size-8 rounded-full ...">EK</div>`) instead of raw broken `<img>` tags.
 - **Form Placeholders**: Input placeholders are strictly for syntax/format hints (e.g., `alex@company.com`), never labels or instructions.
 - **Zero Lorem Ipsum**: Write realistic, domain-specific copy matching the application context.
-- **Realistic Data Variance**: Introduce organic variation in statuses, timestamps, and non-round numbers in data tables and feeds.
+- **Consistent, Plausible Data**: Vary statuses and timestamps; keep numbers plausible and internally consistent (totals add up, not a `+12.5%` delta on every KPI card).
+- **No Fabricated Social Proof**: No invented testimonials, user counts, uptime figures or logo clouds; use real proof or leave the section out.
+- **Dashboard Skeleton**: Icon sidebar + four KPI cards + gradient area chart + "Recent activity" is a template too; start from the user's question.
 
 ### 4. Visual Philosophy & Surface Hierarchy
 - **No Cliché Neon Gradients**: Avoid default dark mode surfaces dominated by saturated purple/violet glowing drop shadows.
-- **Grounded Base Palette**: Use natural off-blacks (`#0a0a0a`, `#121212`, `#0f172a`), balanced neutrals, and at most **one** deliberate brand accent.
+- **No Default Purple Primary or Gradient Text**: No indigo/violet primary (`#6366f1`, hues ~255–280), no `bg-clip-text` gradient headings, no purple-to-blue hero gradients, no blurred-orb and masked-grid filler.
+- **Theme shadcn/ui First**: Change `--primary`, `--radius` and the neutral base from their starter values before building components.
+- **Grounded Base Palette**: Use off-blacks tuned to the brand rather than copied framework values (`#0f172a` is Tailwind `slate-900`), balanced neutrals, and at most **one** deliberate brand accent.
 - **Subtle Surface Steps**: Separate elevation through subtle contrast steps rather than harsh 1px borders around every element.
 - **WCAG Contrast Compliance**: Ensure text meets WCAG 2.1 AA standards (minimum 4.5:1 contrast for regular text; 3:1 for large headings/UI boundaries). Never pair low-contrast muted gray text with faint dark surfaces.
 - **Viewport Stability**: Prefer `min-h-dvh` over `100vh` or `h-screen` to eliminate layout bouncing on mobile browser address bar shifts.
-- **Typography Discipline**: Pair typography deliberately with the product archetype. Use `text-wrap: balance` on headlines, `text-wrap: pretty` on body copy, and `tabular-nums` on metric counters.
+- **Typography Discipline**: Pair typography deliberately with the product archetype. Inter/Geist/system-ui and Instrument Serif/Fraunces/Playfair are both autopilot picks unless recorded as a decision. No reflexive italic or gradient word in headlines, no eyebrow label above every heading, no full stop on short headlines. Use `text-wrap: balance` on headlines, `text-wrap: pretty` on body copy, and `tabular-nums` on metric counters.
 
 ### 5. Semantic HTML, Accessibility & Interactive States
 - **Strict Div-Button Ban**: Interactive elements must be semantic `<button type="button">` or `<a href="...">`.
@@ -79,9 +90,11 @@ Every component that handles async data or operations must account for all four 
 - **Respect `prefers-reduced-motion`**: Always provide a reduced-motion fallback (`motion-reduce:transition-none motion-reduce:animate-none`).
 - **Hardware Acceleration**: Only animate GPU-accelerated properties (`transform`, `opacity`). Never animate layout triggers (`width`, `height`, `margin`).
 - **Snappy Micro-interactions**: Keep transitions short and snappy (150ms–250ms with `ease-out`). Avoid sluggish, floaty animations.
+- **No Entrance Boilerplate**: The same `initial={{ opacity: 0, y: 20 }}` + `whileInView` block on every section is a fingerprint; animate only to mark state or draw attention.
 
 ### 9. Copywriting Authenticity (Anti-Buzzword Policy)
-- Banned AI marketing clichés: *"Unlock the power of"*, *"Supercharge your workflow"*, *"Next-gen solution"*, *"Elevate your experience"*, *"Delve into"*, *"Game-changer"*.
+- Banned AI marketing clichés: *"Unlock the power of"*, *"Supercharge your workflow"*, *"Next-gen solution"*, *"Elevate your experience"*, *"Delve into"*, *"Game-changer"*, *"Transform your X"*, *"Your X, reimagined"*, *"Effortlessly"*, *"all-in-one"*.
+- Banned rhythms: *"It's not X, it's Y"*, three-beat slogans (*"Fast. Simple. Secure."*), Title Case everywhere. Em dashes are contested, not a tell on their own.
 - Replace buzzwords with clear, active, and concrete product capabilities.
 
 ### 10. Editorial Restraint & Anti-Overengineering
@@ -96,6 +109,16 @@ When avoiding generic templates, models often over-compensate. Follow these guid
 8. **Card Simplicity**: Limit cards to at most 2 typographic roles (headline + short supporting sentence).
 9. **Visual-First Economy**: Promotional pages are not user manuals. Limit sections to 1 primary headline and 1-2 punchy sentences.
 10. **Zero Chapter Numbering**: Never prefix sections with textbook labels like `"Section 01"` or `"Chapter 2"`.
+
+### 11. The Landing Page Skeleton
+- The sequence centered hero → pill badge → two buttons → logo cloud → three icon cards → "How it works" 1-2-3 → three pricing tiers with "Most popular" → FAQ → CTA band → four-column footer is itself the tell. Order sections by what the product must prove and lead with the real product.
+- Component tells: "Introducing / Now with AI" pill badges, cards with only a thick colored left border, one large radius and pill buttons everywhere, floating glass pill navbars, fake terminals with traffic-light dots, "All systems operational" dots with no status source.
+
+### 12. Ship-Readiness
+- Real `<title>`, favicon, meta description and OG image; no `href="#"`; every toggle, button and form works; no horizontal scroll on mobile and a working menu; no clipped text; one spacing scale; correct © year.
+
+### 13. Not Tells (Do Not Over-Correct)
+- Bento grids, dark mode itself, restrained glassmorphism, deliberate mesh or gradient backgrounds, and shadcn/Tailwind/Lucide as tools are fine. Replace defaults with decisions instead of stripping everything to grey.
 
 ---
 
@@ -137,7 +160,15 @@ Add the rules from [`SKILL.md`](SKILL.md) to `.cursorrules` or `.windsurfrules`.
 
 Before presenting frontend code or declaring a UI task complete:
 
+- [ ] **Decisions Recorded**: Are typeface, primary color, radius scale and spacing scale written down with reasons and set in the theme before components were built?
+- [ ] **No Swapped Default**: Is the look free of both the old default (Inter, indigo/violet primary, purple gradients) and the new one (cream, trendy serif, sage or terracotta) unless recorded as a deliberate decision?
+- [ ] **No Gradient Text**: Are headings and body copy free of `bg-clip-text text-transparent` gradients?
+- [ ] **Themed Components**: Have shadcn/Tailwind tokens (`--primary`, `--radius`, neutrals) been changed from their starter values?
 - [ ] **No Emojis in UI**: Are all buttons, badges, headers, and navigation links 100% free of Unicode emojis?
+- [ ] **No Unicode Glyph Icons**: Are `→`, `✓`, `✗` and `★` in UI chrome replaced by SVG icons?
+- [ ] **No Fabricated Proof**: Is the page free of invented testimonials, user counts, uptime figures and logos?
+- [ ] **Consistent Data**: Do totals, percentages and chart values agree with each other?
+- [ ] **Not the Skeleton**: Does the page order come from the product rather than the hero → three cards → pricing → FAQ → CTA sequence, and is it free of the component tells in Section 11?
 - [ ] **No Broken Images**: Are all `<img>` tags pointing to verified URLs, inline SVGs, or initials fallbacks (no hallucinated paths)?
 - [ ] **Semantic Buttons**: Are all clickable controls actual `<button>` or `<a>` tags (zero `<div onClick>`)?
 - [ ] **Accessible Focus**: Can the interface be navigated with `Tab` and `Enter`/`Space` with clear `focus-visible` indicators?
@@ -149,7 +180,9 @@ Before presenting frontend code or declaring a UI task complete:
 - [ ] **Frameless Hierarchy**: Is the layout free of unnecessary nested borders ("border soup")?
 - [ ] **No Cheap Hover Zooms**: Are image cards free of `hover:scale-105` clichés?
 - [ ] **No Section Numbering**: Are section titles free of textbook labels like "Section 01" or "Chapter 2"?
-- [ ] **No Marketing Buzzwords**: Is the copy concise, authentic, and free of generic AI hype words?
+- [ ] **No Marketing Buzzwords**: Is the copy concise, authentic, and free of generic AI hype words and rhythms ("not X, it's Y", three-beat slogans, Title Case everywhere)?
+- [ ] **Ship-Ready**: Are the title, favicon and meta/OG tags real, every link and control working, mobile free of horizontal scroll, and the © year correct?
+- [ ] **No Over-Correction**: Was personality kept, with defaults replaced by decisions rather than everything stripped to grey?
 
 ---
 
